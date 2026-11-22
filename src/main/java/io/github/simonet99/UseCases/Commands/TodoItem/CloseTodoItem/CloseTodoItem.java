@@ -14,7 +14,7 @@ import io.github.simonet99.ports.inbound.HandlerResult;
 import java.util.Objects;
 import java.util.Optional;
 
-public final class CloseTodoItem implements CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors>, Command {
+public final class CloseTodoItem implements CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> {
 
     private final Repository<TodoItem, TodoItemId> todoItemRepository;
 

@@ -11,6 +11,14 @@ public class TodoItem extends BaseAggregate<TodoItemId> {
     private TodoItemLabel todoItemLabel;
     private TodoItemState todoItemState;
 
+    public TodoItemLabel getTodoItemLabel() {
+        return todoItemLabel;
+    }
+
+    public TodoItemState getTodoItemState() {
+        return todoItemState;
+    }
+
     public TodoItem(TodoItemId id, TodoItemLabel todoItemLabel) {
         super(id);
         this.todoItemLabel = Objects.requireNonNull(todoItemLabel);

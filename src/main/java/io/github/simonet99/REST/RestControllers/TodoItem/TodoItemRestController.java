@@ -3,15 +3,15 @@ import io.github.simonet99.UseCases.Commands.TodoItem.CloseTodoItem.CloseTodoIte
 import io.github.simonet99.UseCases.Commands.TodoItem.CloseTodoItem.CloseTodoItemErrors;
 import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItemCommand;
 import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItemErrors;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemErrors;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemQuery;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.TodoItemDto;
 import io.github.simonet99.ports.inbound.CommandHandler;
 import io.github.simonet99.ports.inbound.HandlerNone;
+import io.github.simonet99.ports.inbound.QueryHandler;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
 import java.util.UUID;
@@ -23,11 +23,14 @@ public class TodoItemRestController {
     private final CommandHandler<CreateTodoItemCommand, UUID, CreateTodoItemErrors> createCommandHandler;
     private final CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> closeTodoItemCommandHandler;
 
+    private final QueryHandler<GetTodoItemQuery, TodoItemDto, GetTodoItemErrors> getTodoItemQueryHandler;
+
     public TodoItemRestController(
             CommandHandler<CreateTodoItemCommand, UUID, CreateTodoItemErrors> createCommandHandler,
-            CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> closeTodoItemCommandHandler) {
+            CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> closeTodoItemCommandHandler, QueryHandler<GetTodoItemQuery, TodoItemDto, GetTodoItemErrors> getTodoItemQueryHandler) {
         this.createCommandHandler = Objects.requireNonNull(createCommandHandler);
         this.closeTodoItemCommandHandler = Objects.requireNonNull(closeTodoItemCommandHandler);
+        this.getTodoItemQueryHandler = Objects.requireNonNull(getTodoItemQueryHandler);
     }
 
     @PostMapping(consumes = "application/json", produces = "application/json")
@@ -59,4 +62,18 @@ public class TodoItemRestController {
                     return ResponseEntity.badRequest().build();
                 });
     }
+
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> get(@PathVariable UUID id) {
+        return getTodoItemQueryHandler.handle(new GetTodoItemQuery(id)).fold(
+                dto -> ResponseEntity.ok((Object) dto),
+                error -> {
+                    if (error instanceof GetTodoItemErrors.TodoItemNotFound) {
+                        return ResponseEntity.notFound().build();
+                    }
+                    return ResponseEntity.badRequest().build();
+                });
+    }
+
 }

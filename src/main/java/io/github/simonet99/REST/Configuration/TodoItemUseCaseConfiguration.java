@@ -10,6 +10,11 @@ import io.github.simonet99.UseCases.Commands.TodoItem.CloseTodoItem.CloseTodoIte
 import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItem;
 import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItemCommand;
 import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItemErrors;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemErrors;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemQuery;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemQueryHandler;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.TodoItemDto;
+import io.github.simonet99.ports.inbound.QueryHandler;
 import io.github.simonet99.ports.inbound.CommandHandler;
 import io.github.simonet99.ports.inbound.HandlerNone;
 import io.github.simonet99.persistence.Repository;
@@ -29,5 +34,11 @@ public class TodoItemUseCaseConfiguration {
     CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> closeTodoItem(
             Repository<TodoItem, TodoItemId> repository) {
         return new CloseTodoItem(repository);
+    }
+
+    @Bean
+    QueryHandler<GetTodoItemQuery, TodoItemDto, GetTodoItemErrors> getTodoItem(
+            Repository<TodoItem, TodoItemId> repository) {
+        return new GetTodoItemQueryHandler(repository);
     }
 }
