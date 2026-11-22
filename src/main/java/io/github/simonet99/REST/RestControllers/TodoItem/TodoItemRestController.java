@@ -1,0 +1,62 @@
+package io.github.simonet99.REST.RestControllers.TodoItem;
+import io.github.simonet99.UseCases.Commands.TodoItem.CloseTodoItem.CloseTodoItemCommand;
+import io.github.simonet99.UseCases.Commands.TodoItem.CloseTodoItem.CloseTodoItemErrors;
+import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItemCommand;
+import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItemErrors;
+import io.github.simonet99.ports.inbound.CommandHandler;
+import io.github.simonet99.ports.inbound.HandlerNone;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Objects;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("todo-items")
+public class TodoItemRestController {
+
+    private final CommandHandler<CreateTodoItemCommand, UUID, CreateTodoItemErrors> createCommandHandler;
+    private final CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> closeTodoItemCommandHandler;
+
+    public TodoItemRestController(
+            CommandHandler<CreateTodoItemCommand, UUID, CreateTodoItemErrors> createCommandHandler,
+            CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> closeTodoItemCommandHandler) {
+        this.createCommandHandler = Objects.requireNonNull(createCommandHandler);
+        this.closeTodoItemCommandHandler = Objects.requireNonNull(closeTodoItemCommandHandler);
+    }
+
+    @PostMapping(consumes = "application/json", produces = "application/json")
+    public ResponseEntity<?> create(@RequestBody CreateTodoItemRequest request) {
+        CreateTodoItemCommand command;
+        
+        try {
+            command = new CreateTodoItemCommand(request.label());
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+
+        return createCommandHandler.handle(command).fold(
+                id -> ResponseEntity.status(HttpStatus.CREATED).body((Object) id),
+                error -> ResponseEntity.badRequest().body((Object) "Invalid label"));
+    }
+
+    @PostMapping("/{id}/close")
+    public ResponseEntity<?> close(@PathVariable UUID id) {
+        return closeTodoItemCommandHandler.handle(new CloseTodoItemCommand(id)).fold(
+                ok -> ResponseEntity.noContent().build(),
+                error -> {
+                    if (error instanceof CloseTodoItemErrors.TodoItemNotFound) {
+                        return ResponseEntity.notFound().build();
+                    }
+                    if (error instanceof CloseTodoItemErrors.TodoItemAlreadyClosed) {
+                        return ResponseEntity.status(HttpStatus.CONFLICT).build();
+                    }
+                    return ResponseEntity.badRequest().build();
+                });
+    }
+}
