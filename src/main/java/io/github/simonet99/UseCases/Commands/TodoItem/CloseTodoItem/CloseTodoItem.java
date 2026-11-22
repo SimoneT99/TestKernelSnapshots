@@ -6,7 +6,6 @@ import io.github.simonet99.Domain.TodoItem.TodoItemId;
 import io.github.simonet99.error.DomainNone;
 import io.github.simonet99.error.DomainResult;
 import io.github.simonet99.persistence.Repository;
-import io.github.simonet99.ports.inbound.Command;
 import io.github.simonet99.ports.inbound.CommandHandler;
 import io.github.simonet99.ports.inbound.HandlerNone;
 import io.github.simonet99.ports.inbound.HandlerResult;

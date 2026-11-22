@@ -1,7 +1,6 @@
 package io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem;
 
 import io.github.simonet99.Domain.TodoItem.TodoItem;
-import io.github.simonet99.ports.inbound.HandlerResult;
 
 public record TodoItemDto(
         String label,
