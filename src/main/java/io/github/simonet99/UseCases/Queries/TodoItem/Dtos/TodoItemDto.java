@@ -1,4 +1,4 @@
-package io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem;
+package io.github.simonet99.UseCases.Queries.TodoItem.Dtos;
 
 import io.github.simonet99.Domain.TodoItem.TodoItem;
 

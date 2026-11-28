@@ -1,5 +1,10 @@
 package io.github.simonet99.REST.Configuration;
 import io.github.simonet99.Infrastructure.Persistence.RepositoryError;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItems.GetTodoItemDataQuery;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItems.GetTodoItemsErrors;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItems.GetTodoItemsHandler;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItems.GetTodoItemsQuery;
+import io.github.simonet99.ports.outbound.IDataLoader;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -14,11 +19,13 @@ import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoI
 import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemErrors;
 import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemQuery;
 import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemQueryHandler;
-import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.TodoItemDto;
+import io.github.simonet99.UseCases.Queries.TodoItem.Dtos.TodoItemDto;
 import io.github.simonet99.ports.inbound.QueryHandler;
 import io.github.simonet99.ports.inbound.CommandHandler;
 import io.github.simonet99.ports.inbound.HandlerNone;
 import io.github.simonet99.persistence.Repository;
+
+import java.util.List;
 import java.util.UUID;
 
 
@@ -41,5 +48,14 @@ public class TodoItemUseCaseConfiguration {
     QueryHandler<GetTodoItemQuery, TodoItemDto, GetTodoItemErrors> getTodoItem(
             Repository<TodoItem, TodoItemId, RepositoryError> repository) {
         return new GetTodoItemQueryHandler(repository);
+    }
+
+    @Bean
+    QueryHandler<GetTodoItemsQuery, List<TodoItemDto>, GetTodoItemsErrors> getTodoItems(
+            IDataLoader<TodoItemDto, GetTodoItemDataQuery> dataLoader
+    ){
+        return new GetTodoItemsHandler(
+                dataLoader
+        );
     }
 }

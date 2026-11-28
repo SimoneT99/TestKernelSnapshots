@@ -3,10 +3,16 @@ package io.github.simonet99.REST.Configuration;
 import io.github.simonet99.Infrastructure.Persistence.JPA.IIdMapper;
 import io.github.simonet99.Infrastructure.Persistence.JPA.IMapper;
 import io.github.simonet99.Infrastructure.Persistence.JPA.JPARepository;
+import io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem.Loaders.GetTodoItemsDataLoader;
 import io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem.TodoItemIdMapper;
 import io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem.TodoItemMapper;
 import io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem.TodoItemRecord;
 import io.github.simonet99.Infrastructure.Persistence.RepositoryError;
+import io.github.simonet99.UseCases.Queries.TodoItem.Dtos.TodoItemDto;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItems.GetTodoItemDataQuery;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItems.GetTodoItemsErrors;
+import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItems.GetTodoItemsHandler;
+import io.github.simonet99.ports.outbound.IDataLoader;
 import jakarta.persistence.EntityManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -43,5 +49,13 @@ public class RepositoryConfiguration {
             todoItemIdMapper,
             entityManager
         );
+    }
+
+
+    @Bean
+    IDataLoader<TodoItemDto, GetTodoItemDataQuery> getTodoItemsDataLoader(
+            EntityManager entityManager
+    ){
+        return new GetTodoItemsDataLoader(entityManager);
     }
 }

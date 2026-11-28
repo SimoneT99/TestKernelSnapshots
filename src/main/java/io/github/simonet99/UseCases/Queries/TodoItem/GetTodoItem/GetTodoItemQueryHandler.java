@@ -3,6 +3,7 @@ package io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem;
 import io.github.simonet99.Domain.TodoItem.TodoItem;
 import io.github.simonet99.Domain.TodoItem.TodoItemId;
 import io.github.simonet99.Infrastructure.Persistence.RepositoryError;
+import io.github.simonet99.UseCases.Queries.TodoItem.Dtos.TodoItemDto;
 import io.github.simonet99.persistence.Repository;
 import io.github.simonet99.ports.inbound.HandlerResult;
 import io.github.simonet99.ports.inbound.QueryHandler;
