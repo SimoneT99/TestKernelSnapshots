@@ -11,6 +11,7 @@ import io.github.simonet99.ports.inbound.HandlerNone;
 import io.github.simonet99.ports.inbound.QueryHandler;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
@@ -34,6 +35,7 @@ public class TodoItemRestController {
     }
 
     @PostMapping(consumes = "application/json", produces = "application/json")
+    @Transactional
     public ResponseEntity<?> create(@RequestBody CreateTodoItemRequest request) {
         CreateTodoItemCommand command;
         
@@ -49,6 +51,7 @@ public class TodoItemRestController {
     }
 
     @PostMapping("/{id}/close")
+    @Transactional
     public ResponseEntity<?> close(@PathVariable UUID id) {
         return closeTodoItemCommandHandler.handle(new CloseTodoItemCommand(id)).fold(
                 ok -> ResponseEntity.noContent().build(),
@@ -65,6 +68,7 @@ public class TodoItemRestController {
 
 
     @GetMapping("/{id}")
+    @Transactional
     public ResponseEntity<?> get(@PathVariable UUID id) {
         return getTodoItemQueryHandler.handle(new GetTodoItemQuery(id)).fold(
                 dto -> ResponseEntity.ok((Object) dto),

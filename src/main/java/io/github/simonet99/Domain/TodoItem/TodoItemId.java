@@ -6,6 +6,6 @@ import java.util.UUID;
 public record TodoItemId(UUID uuid) implements AggregateId<UUID> {
     @Override
     public UUID value() {
-        return null;
+        return uuid;
     }
 }

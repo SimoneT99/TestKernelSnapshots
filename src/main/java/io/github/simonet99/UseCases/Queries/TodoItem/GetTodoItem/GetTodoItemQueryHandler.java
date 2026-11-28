@@ -2,6 +2,7 @@ package io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem;
 
 import io.github.simonet99.Domain.TodoItem.TodoItem;
 import io.github.simonet99.Domain.TodoItem.TodoItemId;
+import io.github.simonet99.Infrastructure.Persistence.RepositoryError;
 import io.github.simonet99.persistence.Repository;
 import io.github.simonet99.ports.inbound.HandlerResult;
 import io.github.simonet99.ports.inbound.QueryHandler;
@@ -11,9 +12,9 @@ import java.util.Optional;
 
 public final class GetTodoItemQueryHandler implements QueryHandler<GetTodoItemQuery, TodoItemDto, GetTodoItemErrors> {
 
-    private final Repository<TodoItem, TodoItemId> todoItemRepository;
+    private final Repository<TodoItem, TodoItemId, RepositoryError> todoItemRepository;
 
-    public GetTodoItemQueryHandler(Repository<TodoItem, TodoItemId> todoItemRepository) {
+    public GetTodoItemQueryHandler(Repository<TodoItem, TodoItemId, RepositoryError> todoItemRepository) {
         this.todoItemRepository = Objects.requireNonNull(todoItemRepository);
     }
 

@@ -3,6 +3,7 @@ package io.github.simonet99.UseCases.Commands.TodoItem.CloseTodoItem;
 import io.github.simonet99.Domain.TodoItem.TodoItem;
 import io.github.simonet99.Domain.TodoItem.TodoItemDomainError;
 import io.github.simonet99.Domain.TodoItem.TodoItemId;
+import io.github.simonet99.Infrastructure.Persistence.RepositoryError;
 import io.github.simonet99.error.DomainNone;
 import io.github.simonet99.error.DomainResult;
 import io.github.simonet99.persistence.Repository;
@@ -15,9 +16,9 @@ import java.util.Optional;
 
 public final class CloseTodoItem implements CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> {
 
-    private final Repository<TodoItem, TodoItemId> todoItemRepository;
+    private final Repository<TodoItem, TodoItemId, RepositoryError> todoItemRepository;
 
-    public CloseTodoItem(Repository<TodoItem, TodoItemId> todoItemRepository) {
+    public CloseTodoItem(Repository<TodoItem, TodoItemId, RepositoryError> todoItemRepository) {
         this.todoItemRepository = Objects.requireNonNull(todoItemRepository);
     }
 
@@ -35,6 +36,10 @@ public final class CloseTodoItem implements CommandHandler<CloseTodoItemCommand,
         DomainResult<DomainNone, TodoItemDomainError> result = todoItem.get().closeItem();
 
         if (result.isOk()) {
+            DomainResult<DomainNone, RepositoryError> saveResult = this.todoItemRepository.save(todoItem.get());
+            if (!saveResult.isOk()) {
+                throw new IllegalStateException("Unable to persist the closed todo item");
+            }
             return HandlerResult.ok(HandlerNone.INSTANCE);
         }
 

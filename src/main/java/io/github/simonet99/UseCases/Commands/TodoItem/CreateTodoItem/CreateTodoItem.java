@@ -3,6 +3,7 @@ package io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem;
 import io.github.simonet99.Domain.TodoItem.TodoItem;
 import io.github.simonet99.Domain.TodoItem.TodoItemId;
 import io.github.simonet99.Domain.TodoItem.TodoItemLabel;
+import io.github.simonet99.Infrastructure.Persistence.RepositoryError;
 import io.github.simonet99.error.DomainError;
 import io.github.simonet99.error.DomainNone;
 import io.github.simonet99.error.DomainResult;
@@ -15,9 +16,9 @@ import java.util.UUID;
 
 public final class CreateTodoItem implements CommandHandler<CreateTodoItemCommand, UUID, CreateTodoItemErrors> {
 
-    private final Repository<TodoItem, TodoItemId> todoItemRepository;
+    private final Repository<TodoItem, TodoItemId, RepositoryError> todoItemRepository;
 
-    public CreateTodoItem(Repository<TodoItem, TodoItemId> todoItemRepository) {
+    public CreateTodoItem(Repository<TodoItem, TodoItemId, RepositoryError> todoItemRepository) {
         this.todoItemRepository = Objects.requireNonNull(todoItemRepository);
     }
 
@@ -34,7 +35,7 @@ public final class CreateTodoItem implements CommandHandler<CreateTodoItemComman
         TodoItemId todoItemId = new TodoItemId(UUID.randomUUID()); //NOTE: possible issue
         TodoItem todoItem = new TodoItem(todoItemId, label);
 
-        DomainResult<DomainNone, DomainError> saveResult = this.todoItemRepository.save(todoItem);
+        DomainResult<DomainNone, RepositoryError> saveResult = this.todoItemRepository.save(todoItem);
 
         if (!saveResult.isOk()) {
             throw new IllegalStateException("Unable to persist the new todo item");

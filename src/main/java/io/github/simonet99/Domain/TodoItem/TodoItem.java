@@ -1,12 +1,13 @@
 package io.github.simonet99.Domain.TodoItem;
 
+import io.github.simonet99.Domain.TodoItem.TodoItemEvents.TodoItemClosed;
 import io.github.simonet99.error.DomainNone;
 import io.github.simonet99.error.DomainResult;
 import io.github.simonet99.model.BaseAggregate;
 
 import java.util.Objects;
 
-public class TodoItem extends BaseAggregate<TodoItemId> {
+public final class TodoItem extends BaseAggregate<TodoItemId> {
 
     private TodoItemLabel todoItemLabel;
     private TodoItemState todoItemState;
@@ -19,18 +20,39 @@ public class TodoItem extends BaseAggregate<TodoItemId> {
         return todoItemState;
     }
 
+    private TodoItem(TodoItemSnapshot snapshot) {
+        super(Objects.requireNonNull(snapshot).id());
+        this.todoItemLabel = Objects.requireNonNull(snapshot.label());
+        this.todoItemState = Objects.requireNonNull(snapshot.state());
+    }
+
+    public DomainResult<DomainNone, TodoItemDomainError> closeItem() {
+        if (this.todoItemState == TodoItemState.CLOSED) {
+            return DomainResult.err(new TodoItemDomainError.AlreadyClosed());
+        }
+        this.todoItemState = TodoItemState.CLOSED;
+        this.addEvent(TodoItemClosed.fromTodoItemId(this.getId()));
+        return DomainResult.ok(DomainNone.INSTANCE);
+    }
+
+
+
+    /**
+     * Support for restoration
+     */
+
     public TodoItem(TodoItemId id, TodoItemLabel todoItemLabel) {
         super(id);
         this.todoItemLabel = Objects.requireNonNull(todoItemLabel);
         this.todoItemState = TodoItemState.OPEN;
     }
 
-    public DomainResult<DomainNone, TodoItemDomainError> closeItem(){
-        if (this.todoItemState == TodoItemState.CLOSED){
-            return DomainResult.err(new TodoItemDomainError.AlreadyClosed());
-        }
-        this.todoItemState = TodoItemState.CLOSED;
-        return DomainResult.ok(DomainNone.INSTANCE);
+    public static TodoItem restore(TodoItemSnapshot snapshot) {
+        return new TodoItem(snapshot);
+    }
+
+    public TodoItemSnapshot buildSnapshot() {
+        return new TodoItemSnapshot(this.getId(), this.todoItemLabel, this.todoItemState);
     }
 
 

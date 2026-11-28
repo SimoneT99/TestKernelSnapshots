@@ -1,4 +1,5 @@
 package io.github.simonet99.REST.Configuration;
+import io.github.simonet99.Infrastructure.Persistence.RepositoryError;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -26,19 +27,19 @@ public class TodoItemUseCaseConfiguration {
 
     @Bean
     CommandHandler<CreateTodoItemCommand, UUID, CreateTodoItemErrors> createTodoItem(
-            Repository<TodoItem, TodoItemId> repository) {
+            Repository<TodoItem, TodoItemId, RepositoryError> repository) {
         return new CreateTodoItem(repository);
     }
 
     @Bean
     CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> closeTodoItem(
-            Repository<TodoItem, TodoItemId> repository) {
+            Repository<TodoItem, TodoItemId, RepositoryError> repository) {
         return new CloseTodoItem(repository);
     }
 
     @Bean
     QueryHandler<GetTodoItemQuery, TodoItemDto, GetTodoItemErrors> getTodoItem(
-            Repository<TodoItem, TodoItemId> repository) {
+            Repository<TodoItem, TodoItemId, RepositoryError> repository) {
         return new GetTodoItemQueryHandler(repository);
     }
 }
