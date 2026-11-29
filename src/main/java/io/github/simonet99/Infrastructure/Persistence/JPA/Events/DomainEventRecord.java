@@ -8,6 +8,9 @@ import jakarta.persistence.Lob;
 import java.util.Objects;
 import java.util.UUID;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 @Entity
 public class DomainEventRecord {
 
@@ -29,7 +32,7 @@ public class DomainEventRecord {
     @Column(name = "eventCode")
     private String eventCode;
 
-    @Lob
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "eventPayload")
     private String payload;
 

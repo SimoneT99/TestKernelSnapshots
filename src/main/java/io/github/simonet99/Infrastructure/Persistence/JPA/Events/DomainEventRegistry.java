@@ -1,35 +1,26 @@
 package io.github.simonet99.Infrastructure.Persistence.JPA.Events;
 
 import io.github.simonet99.event.IDomainEvent;
-import org.springframework.stereotype.Component;
-
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
-@Component
 public final class DomainEventRegistry implements IDomainEventRegistry {
 
-    private final Map<Class<?>, IDomainEventMapper<?>> mappersByClass = new HashMap<>();
-    private final Map<String, IDomainEventMapper<?>> mappersByCode = new HashMap<>();
+    private final Map<Class<? extends IDomainEvent<?>>, IDomainEventMapper<? extends IDomainEvent<?>>> mappersByClass;
+    private final Map<String, IDomainEventMapper<? extends IDomainEvent<?>>> mappersByCode;
 
-    public DomainEventRegistry(List<IDomainEventMapper<?>> eventMappers) {
-        eventMappers.forEach(this::register);
-    }
-
-    private void register(IDomainEventMapper<?> mapper) {
-        if (mappersByClass.putIfAbsent(mapper.getEventClass(), mapper) != null) {
-            throw new IllegalStateException("Duplicate domain event mapper for class " + mapper.getEventClass().getName());
-        }
-        if (mappersByCode.putIfAbsent(mapper.getEventCode(), mapper) != null) {
-            throw new IllegalStateException("Duplicate domain event mapper for code " + mapper.getEventCode());
-        }
+    public DomainEventRegistry(
+            Map<String, IDomainEventMapper<? extends IDomainEvent<?>>> mapperCodeMap,
+            Map<Class<? extends IDomainEvent<?>>, IDomainEventMapper<? extends IDomainEvent<?>>> mapperClassMap
+    ) {
+        this.mappersByCode = Objects.requireNonNull(mapperCodeMap);
+        this.mappersByClass = Objects.requireNonNull(mapperClassMap);
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public IDomainEventMapper<IDomainEvent<?>> byClass(Class<?> eventClass) {
-        IDomainEventMapper<?> mapper = mappersByClass.get(eventClass);
+        IDomainEventMapper<? extends IDomainEvent<?>> mapper = mappersByClass.get(eventClass);
         if (mapper == null) throw new IllegalStateException("No domain event mapper registered for class " + eventClass.getName());
         return (IDomainEventMapper<IDomainEvent<?>>) mapper;
     }
@@ -37,7 +28,7 @@ public final class DomainEventRegistry implements IDomainEventRegistry {
     @Override
     @SuppressWarnings("unchecked")
     public IDomainEventMapper<IDomainEvent<?>> byCode(String eventCode) {
-        IDomainEventMapper<?> mapper = mappersByCode.get(eventCode);
+        IDomainEventMapper<? extends IDomainEvent<?>> mapper = mappersByCode.get(eventCode);
         if (mapper == null) {
             throw new IllegalStateException("No domain event mapper registered for code " + eventCode);
         }
