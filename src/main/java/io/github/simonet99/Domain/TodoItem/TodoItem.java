@@ -1,6 +1,9 @@
 package io.github.simonet99.Domain.TodoItem;
 
 import io.github.simonet99.Domain.TodoItem.TodoItemEvents.TodoItemClosed;
+import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemId;
+import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemLabel;
+import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemState;
 import io.github.simonet99.error.DomainNone;
 import io.github.simonet99.error.DomainResult;
 import io.github.simonet99.model.BaseAggregate;

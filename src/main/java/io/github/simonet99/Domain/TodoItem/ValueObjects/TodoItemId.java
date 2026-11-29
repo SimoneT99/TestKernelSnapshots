@@ -1,4 +1,4 @@
-package io.github.simonet99.Domain.TodoItem;
+package io.github.simonet99.Domain.TodoItem.ValueObjects;
 
 import io.github.simonet99.model.AggregateId;
 import java.util.UUID;

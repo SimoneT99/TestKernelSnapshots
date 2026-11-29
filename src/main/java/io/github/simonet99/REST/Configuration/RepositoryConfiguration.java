@@ -1,7 +1,8 @@
 package io.github.simonet99.REST.Configuration;
 
-import io.github.simonet99.Infrastructure.Persistence.JPA.IIdMapper;
-import io.github.simonet99.Infrastructure.Persistence.JPA.IMapper;
+import io.github.simonet99.Infrastructure.Persistence.JPA.Aggregates.IIdMapper;
+import io.github.simonet99.Infrastructure.Persistence.JPA.Aggregates.IMapper;
+import io.github.simonet99.Infrastructure.Persistence.JPA.Events.IDomainEventRegistry;
 import io.github.simonet99.Infrastructure.Persistence.JPA.JPARepository;
 import io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem.Loaders.GetTodoItemsDataLoader;
 import io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem.TodoItemIdMapper;
@@ -16,7 +17,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import io.github.simonet99.Domain.TodoItem.TodoItem;
-import io.github.simonet99.Domain.TodoItem.TodoItemId;
+import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemId;
 import io.github.simonet99.persistence.Repository;
 
 import java.util.UUID;
@@ -40,11 +41,13 @@ public class RepositoryConfiguration {
     Repository<TodoItem, TodoItemId, RepositoryError> todoItemRepository(
             IMapper<TodoItem, TodoItemRecord> todoItemRecordIMapper,
             IIdMapper<TodoItemId, UUID> todoItemIdMapper,
+            IDomainEventRegistry domainEventRegistry,
             EntityManager entityManager) {
         return new JPARepository<TodoItem, TodoItemId, UUID, TodoItemRecord>(
             TodoItemRecord.class,
             todoItemRecordIMapper,
             todoItemIdMapper,
+            domainEventRegistry,
             entityManager
         );
     }

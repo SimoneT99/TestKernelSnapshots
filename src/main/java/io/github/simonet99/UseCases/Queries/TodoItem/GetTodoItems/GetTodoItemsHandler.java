@@ -1,7 +1,6 @@
 package io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItems;
 
 import io.github.simonet99.UseCases.Queries.TodoItem.Dtos.TodoItemDto;
-import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemQuery;
 import io.github.simonet99.ports.inbound.HandlerResult;
 import io.github.simonet99.ports.inbound.QueryHandler;
 import io.github.simonet99.ports.outbound.IDataLoader;

@@ -2,7 +2,7 @@ package io.github.simonet99.UseCases.Commands.TodoItem.CloseTodoItem;
 
 import io.github.simonet99.Domain.TodoItem.TodoItem;
 import io.github.simonet99.Domain.TodoItem.TodoItemDomainError;
-import io.github.simonet99.Domain.TodoItem.TodoItemId;
+import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemId;
 import io.github.simonet99.Infrastructure.Persistence.RepositoryError;
 import io.github.simonet99.error.DomainNone;
 import io.github.simonet99.error.DomainResult;

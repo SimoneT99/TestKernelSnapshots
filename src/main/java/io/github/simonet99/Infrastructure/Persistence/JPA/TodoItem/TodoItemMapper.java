@@ -1,8 +1,11 @@
 package io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem;
 
 import io.github.simonet99.Domain.TodoItem.*;
-import io.github.simonet99.Infrastructure.Persistence.JPA.IIdMapper;
-import io.github.simonet99.Infrastructure.Persistence.JPA.IMapper;
+import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemId;
+import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemLabel;
+import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemState;
+import io.github.simonet99.Infrastructure.Persistence.JPA.Aggregates.IIdMapper;
+import io.github.simonet99.Infrastructure.Persistence.JPA.Aggregates.IMapper;
 
 
 import java.util.Objects;

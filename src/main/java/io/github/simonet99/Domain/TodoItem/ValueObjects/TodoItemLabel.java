@@ -1,4 +1,4 @@
-package io.github.simonet99.Domain.TodoItem;
+package io.github.simonet99.Domain.TodoItem.ValueObjects;
 
 public record TodoItemLabel(String todoItemLabel) {
 

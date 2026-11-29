@@ -1,6 +1,6 @@
 package io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem;
 
-import io.github.simonet99.Infrastructure.Persistence.JPA.BaseRecord;
+import io.github.simonet99.Infrastructure.Persistence.JPA.Aggregates.BaseRecord;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;

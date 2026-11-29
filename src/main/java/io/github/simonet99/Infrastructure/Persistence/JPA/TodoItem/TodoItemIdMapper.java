@@ -1,7 +1,7 @@
 package io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem;
 
-import io.github.simonet99.Domain.TodoItem.TodoItemId;
-import io.github.simonet99.Infrastructure.Persistence.JPA.IIdMapper;
+import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemId;
+import io.github.simonet99.Infrastructure.Persistence.JPA.Aggregates.IIdMapper;
 
 import java.util.UUID;
 

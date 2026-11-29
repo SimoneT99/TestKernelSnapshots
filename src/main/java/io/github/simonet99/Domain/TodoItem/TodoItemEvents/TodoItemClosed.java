@@ -1,6 +1,6 @@
 package io.github.simonet99.Domain.TodoItem.TodoItemEvents;
 
-import io.github.simonet99.Domain.TodoItem.TodoItemId;
+import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemId;
 import io.github.simonet99.event.EventId;
 import io.github.simonet99.event.IDomainEvent;
 
