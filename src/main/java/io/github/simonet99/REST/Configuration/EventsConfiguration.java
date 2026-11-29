@@ -1,6 +1,7 @@
 package io.github.simonet99.REST.Configuration;
 
 import io.github.simonet99.Domain.TodoItem.TodoItemEvents.TodoItemClosed;
+import io.github.simonet99.Domain.TodoItem.TodoItemEvents.TodoItemCreated;
 import io.github.simonet99.Infrastructure.Persistence.JPA.Events.DomainEventRegistry;
 import io.github.simonet99.Infrastructure.Persistence.JPA.Events.IDomainEventMapper;
 import io.github.simonet99.Infrastructure.Persistence.JPA.Events.IDomainEventRegistry;
@@ -17,7 +18,8 @@ import java.util.Map;
 public class EventsConfiguration {
 
     private final Map<String, Class<? extends IDomainEvent<?>>> eventsMap = Map.of(
-            "CloseItemEvent", TodoItemClosed.class
+            "CloseItemEvent", TodoItemClosed.class,
+            "TodoItemCreated", TodoItemCreated.class
     );
 
 

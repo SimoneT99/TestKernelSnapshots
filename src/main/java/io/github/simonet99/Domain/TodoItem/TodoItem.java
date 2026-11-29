@@ -1,6 +1,7 @@
 package io.github.simonet99.Domain.TodoItem;
 
 import io.github.simonet99.Domain.TodoItem.TodoItemEvents.TodoItemClosed;
+import io.github.simonet99.Domain.TodoItem.TodoItemEvents.TodoItemCreated;
 import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemId;
 import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemLabel;
 import io.github.simonet99.Domain.TodoItem.ValueObjects.TodoItemState;
@@ -23,10 +24,11 @@ public final class TodoItem extends BaseAggregate<TodoItemId> {
         return todoItemState;
     }
 
-    private TodoItem(TodoItemSnapshot snapshot) {
-        super(Objects.requireNonNull(snapshot).id());
-        this.todoItemLabel = Objects.requireNonNull(snapshot.label());
-        this.todoItemState = Objects.requireNonNull(snapshot.state());
+    public TodoItem(TodoItemId id, TodoItemLabel todoItemLabel) {
+        super(id);
+        this.todoItemLabel = Objects.requireNonNull(todoItemLabel);
+        this.todoItemState = TodoItemState.OPEN;
+        this.addEvent(TodoItemCreated.fromTodoItemId(this.getId()));
     }
 
     public DomainResult<DomainNone, TodoItemDomainError> closeItem() {
@@ -43,12 +45,12 @@ public final class TodoItem extends BaseAggregate<TodoItemId> {
     /**
      * Support for restoration
      */
-
-    public TodoItem(TodoItemId id, TodoItemLabel todoItemLabel) {
-        super(id);
-        this.todoItemLabel = Objects.requireNonNull(todoItemLabel);
-        this.todoItemState = TodoItemState.OPEN;
+    private TodoItem(TodoItemSnapshot snapshot) {
+        super(Objects.requireNonNull(snapshot).id());
+        this.todoItemLabel = Objects.requireNonNull(snapshot.label());
+        this.todoItemState = Objects.requireNonNull(snapshot.state());
     }
+
 
     public static TodoItem restore(TodoItemSnapshot snapshot) {
         return new TodoItem(snapshot);
