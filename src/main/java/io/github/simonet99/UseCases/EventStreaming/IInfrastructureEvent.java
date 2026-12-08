@@ -1,10 +1,9 @@
-package io.github.simonet99.UseCases.EventSteraming;
-
-import io.github.simonet99.event.EventId;
+package io.github.simonet99.UseCases.EventStreaming;
 
 import java.time.Instant;
+import java.util.UUID;
 
 public interface IInfrastructureEvent {
-    EventId eventId();
+    UUID eventId();
     Instant occurredAt();
 }

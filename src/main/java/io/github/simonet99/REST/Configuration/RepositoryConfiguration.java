@@ -2,7 +2,6 @@ package io.github.simonet99.REST.Configuration;
 
 import io.github.simonet99.Infrastructure.Persistence.JPA.Aggregates.IIdMapper;
 import io.github.simonet99.Infrastructure.Persistence.JPA.Aggregates.IMapper;
-import io.github.simonet99.Infrastructure.Persistence.JPA.Events.IDomainEventRegistry;
 import io.github.simonet99.Infrastructure.Persistence.JPA.JPARepository;
 import io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem.Loaders.GetTodoItemsDataLoader;
 import io.github.simonet99.Infrastructure.Persistence.JPA.TodoItem.TodoItemIdMapper;
@@ -13,6 +12,7 @@ import io.github.simonet99.UseCases.Queries.TodoItem.Dtos.TodoItemDto;
 import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItems.GetTodoItemDataQuery;
 import io.github.simonet99.ports.outbound.IDataLoader;
 import jakarta.persistence.EntityManager;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -41,13 +41,13 @@ public class RepositoryConfiguration {
     Repository<TodoItem, TodoItemId, RepositoryError> todoItemRepository(
             IMapper<TodoItem, TodoItemRecord> todoItemRecordIMapper,
             IIdMapper<TodoItemId, UUID> todoItemIdMapper,
-            IDomainEventRegistry domainEventRegistry,
+            ApplicationEventPublisher eventPublisher,
             EntityManager entityManager) {
         return new JPARepository<TodoItem, TodoItemId, UUID, TodoItemRecord>(
             TodoItemRecord.class,
             todoItemRecordIMapper,
             todoItemIdMapper,
-            domainEventRegistry,
+            eventPublisher,
             entityManager
         );
     }

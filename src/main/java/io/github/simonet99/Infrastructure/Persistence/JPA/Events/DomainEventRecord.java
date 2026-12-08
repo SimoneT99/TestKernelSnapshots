@@ -5,10 +5,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
 
+import java.time.Instant;
+import java.time.chrono.IsoChronology;
 import java.util.Objects;
 import java.util.UUID;
 
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.SourceType;
 import org.hibernate.type.SqlTypes;
 
 @Entity
@@ -35,6 +39,13 @@ public class DomainEventRecord {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "eventPayload")
     private String payload;
+
+    @CreationTimestamp(source = SourceType.VM)
+    @Column(name = "createdAt", updatable = false)
+    private Instant createdAt;
+
+    @Column(name = "publishedAt", updatable = false)
+    private Instant publishedAt;
 
     protected DomainEventRecord() {
     }
