@@ -35,11 +35,21 @@ public final class TodoItem extends BaseAggregate<TodoItemId> {
         if (this.todoItemState == TodoItemState.CLOSED) {
             return DomainResult.err(new TodoItemDomainError.AlreadyClosed());
         }
+        if (this.todoItemState == TodoItemState.DELETED){
+            return DomainResult.err(new TodoItemDomainError.CannotCloseDeletedItem());
+        }
         this.todoItemState = TodoItemState.CLOSED;
         this.addEvent(TodoItemClosed.fromTodoItemId(this.getId()));
         return DomainResult.ok(DomainNone.INSTANCE);
     }
 
+    public DomainResult<DomainNone, TodoItemDomainError> deleteItem(){
+        if (this.todoItemState == TodoItemState.CLOSED){
+            return DomainResult.err(new TodoItemDomainError.CannotDeleteClosedItem());
+        }
+        this.todoItemState = TodoItemState.DELETED;
+        return DomainResult.ok(DomainNone.INSTANCE);
+    }
 
 
     /**

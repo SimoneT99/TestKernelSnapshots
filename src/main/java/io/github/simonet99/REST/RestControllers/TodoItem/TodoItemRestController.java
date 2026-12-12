@@ -3,6 +3,8 @@ import io.github.simonet99.UseCases.Commands.TodoItem.CloseTodoItem.CloseTodoIte
 import io.github.simonet99.UseCases.Commands.TodoItem.CloseTodoItem.CloseTodoItemErrors;
 import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItemCommand;
 import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItemErrors;
+import io.github.simonet99.UseCases.Commands.TodoItem.DeleteTodoItem.DeleteTodoItemCommand;
+import io.github.simonet99.UseCases.Commands.TodoItem.DeleteTodoItem.DeleteTodoItemErrors;
 import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemErrors;
 import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemQuery;
 import io.github.simonet99.UseCases.Queries.TodoItem.Dtos.TodoItemDto;
@@ -28,16 +30,19 @@ public class TodoItemRestController {
     private final CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> closeTodoItemCommandHandler;
     private final QueryHandler<GetTodoItemQuery, TodoItemDto, GetTodoItemErrors> getTodoItemQueryHandler;
     private final QueryHandler<GetTodoItemsQuery, List<TodoItemDto>, GetTodoItemsErrors> getTodoItemsQueryHandler;
+    private final CommandHandler<DeleteTodoItemCommand, HandlerNone, DeleteTodoItemErrors> deleteTodoItemCommandHanlder;
 
     public TodoItemRestController(
             CommandHandler<CreateTodoItemCommand, UUID, CreateTodoItemErrors> createCommandHandler,
             CommandHandler<CloseTodoItemCommand, HandlerNone, CloseTodoItemErrors> closeTodoItemCommandHandler,
             QueryHandler<GetTodoItemQuery, TodoItemDto, GetTodoItemErrors> getTodoItemQueryHandler,
-            QueryHandler<GetTodoItemsQuery, List<TodoItemDto>, GetTodoItemsErrors> getTodoItemsQueryHandler) {
+            QueryHandler<GetTodoItemsQuery, List<TodoItemDto>, GetTodoItemsErrors> getTodoItemsQueryHandler,
+            CommandHandler<DeleteTodoItemCommand, HandlerNone, DeleteTodoItemErrors> deleteTodoItemCommandHanlder) {
         this.createCommandHandler = Objects.requireNonNull(createCommandHandler);
         this.closeTodoItemCommandHandler = Objects.requireNonNull(closeTodoItemCommandHandler);
         this.getTodoItemQueryHandler = Objects.requireNonNull(getTodoItemQueryHandler);
-        this.getTodoItemsQueryHandler = getTodoItemsQueryHandler;
+        this.getTodoItemsQueryHandler = Objects.requireNonNull(getTodoItemsQueryHandler);
+        this.deleteTodoItemCommandHanlder = Objects.requireNonNull(deleteTodoItemCommandHanlder);
     }
 
     @PostMapping(consumes = "application/json", produces = "application/json")
@@ -68,6 +73,9 @@ public class TodoItemRestController {
                     if (error instanceof CloseTodoItemErrors.TodoItemAlreadyClosed) {
                         return ResponseEntity.status(HttpStatus.CONFLICT).build();
                     }
+                    if (error instanceof CloseTodoItemErrors.TodoItemAlreadyDeleted) {
+                        return ResponseEntity.status(HttpStatus.CONFLICT).build();
+                    }
                     return ResponseEntity.badRequest().build();
                 });
     }
@@ -86,6 +94,7 @@ public class TodoItemRestController {
                 });
     }
 
+
     @GetMapping("/")
     @Transactional
     public ResponseEntity<?> get() {
@@ -96,5 +105,19 @@ public class TodoItemRestController {
                 });
     }
 
-
+    @DeleteMapping("/{id}")
+    @Transactional
+    public ResponseEntity<?> delete(@PathVariable UUID id) {
+        return deleteTodoItemCommandHanlder.handle(new DeleteTodoItemCommand(id)).fold(
+                ok -> ResponseEntity.noContent().build(),
+                error -> {
+                    if (error instanceof DeleteTodoItemErrors.TodoItemNotFound) {
+                        return ResponseEntity.notFound().build();
+                    }
+                    if (error instanceof DeleteTodoItemErrors.TodoItemAlreadyClosed) {
+                        return ResponseEntity.status(HttpStatus.CONFLICT).build();
+                    }
+                    return ResponseEntity.badRequest().build();
+                });
+    }
 }

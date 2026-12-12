@@ -19,6 +19,9 @@ import io.github.simonet99.UseCases.Commands.TodoItem.CloseTodoItem.CloseTodoIte
 import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItem;
 import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItemCommand;
 import io.github.simonet99.UseCases.Commands.TodoItem.CreateTodoItem.CreateTodoItemErrors;
+import io.github.simonet99.UseCases.Commands.TodoItem.DeleteTodoItem.DeleteTodoItem;
+import io.github.simonet99.UseCases.Commands.TodoItem.DeleteTodoItem.DeleteTodoItemCommand;
+import io.github.simonet99.UseCases.Commands.TodoItem.DeleteTodoItem.DeleteTodoItemErrors;
 import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemErrors;
 import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemQuery;
 import io.github.simonet99.UseCases.Queries.TodoItem.GetTodoItem.GetTodoItemQueryHandler;
@@ -61,5 +64,11 @@ public class TodoItemUseCaseConfiguration {
         return new GetTodoItemsHandler(
                 dataLoader
         );
+    }
+
+    @Bean
+    CommandHandler<DeleteTodoItemCommand, HandlerNone, DeleteTodoItemErrors> deleteTodoItem(
+            Repository<TodoItem, TodoItemId, RepositoryError> repository) {
+        return new DeleteTodoItem(repository);
     }
 }

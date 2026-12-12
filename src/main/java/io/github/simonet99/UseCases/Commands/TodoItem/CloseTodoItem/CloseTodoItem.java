@@ -47,6 +47,8 @@ public final class CloseTodoItem implements CommandHandler<CloseTodoItemCommand,
                 .orElseThrow(() -> new IllegalStateException("Domain error missing from failed result"));
         if (domainError instanceof TodoItemDomainError.AlreadyClosed) {
             return HandlerResult.err(new CloseTodoItemErrors.TodoItemAlreadyClosed());
+        } else if( domainError instanceof TodoItemDomainError.CannotCloseDeletedItem){
+            return HandlerResult.err(new CloseTodoItemErrors.TodoItemAlreadyDeleted());
         }
 
         throw new IllegalStateException("Unexpected domain error while closing a todo item");
