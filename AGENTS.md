@@ -15,6 +15,7 @@
 - **DDD**: model core business logic inside `Domain/` using `ddd-kernel` primitives.
 - **Commands**: each command must self-validate (e.g., via canonical constructor of `record`) and must NOT wrap or expose domain objects directly (use primitives/DTOs).
 - **Queries**: query domain models directly by default. In case of N+1 queries or technical issues, add a note to let a human explore further.
+- **Error Handling**: each command and query have it's set of errors (errors are handled by handler), aggregates have a set of errors per aggregate.
 
 ## Persistence
 - Persistence in this project makes use of a mapping between a snapshot and a Jakarta record via an `IMapping` interface.
